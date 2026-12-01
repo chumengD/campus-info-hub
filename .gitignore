@@ -1,0 +1,19 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+backend/data/*.db
+backend/data/*.db-shm
+backend/data/*.db-wal
+
+# Node / Frontend / Extension
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+browser-extension/.wxt/
+browser-extension/.output/*.zip
+
+# Local secrets
+.env

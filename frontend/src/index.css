@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+}
+
+@layer components {
+  .notice-reader {
+    @apply wrap-break-word text-[15px] leading-[1.85] text-slate-800;
+  }
+  .notice-reader p, .notice-reader ul, .notice-reader ol {
+    @apply mb-[0.9rem];
+  }
+  .notice-reader :is(h1, h2, h3, h4) {
+    @apply mt-5 mb-[0.6rem] font-semibold leading-[1.45] text-slate-900;
+  }
+  .notice-reader ul { @apply list-disc pl-[1.4rem]; }
+  .notice-reader ol { @apply list-decimal pl-[1.4rem]; }
+  .notice-reader li { @apply mb-[0.35rem]; }
+  .notice-reader a { @apply text-blue-600 underline underline-offset-2; }
+  .notice-reader table {
+    @apply my-4 block w-full overflow-x-auto border-collapse text-[13.5px] leading-[1.55];
+  }
+  .notice-reader :is(th, td) {
+    @apply border border-slate-300 px-2.5 py-[7px] text-left align-top;
+  }
+  .notice-reader th { @apply bg-slate-50 font-semibold; }
+  .notice-reader img { @apply my-3 h-auto max-w-full rounded-lg; }
+}

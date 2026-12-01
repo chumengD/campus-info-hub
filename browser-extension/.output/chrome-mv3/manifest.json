@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "校园信息聚合助手 - 学习通收件箱同步器",
+  "description": "后台静默拉取超星学习通（泛雅）收件箱作业与考试通知正文，自动同步至本地/云端校园信息聚合看板。",
+  "version": "0.1.0",
+  "permissions": [
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.chaoxing.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "学习通收件箱同步器",
+    "default_popup": "popup/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://notice.chaoxing.com/*",
+        "*://i.mooc.chaoxing.com/*"
+      ],
+      "js": [
+        "content-scripts/chaoxing.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
